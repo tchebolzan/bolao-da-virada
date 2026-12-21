@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Conferência Bolão da Virada</title>
+<meta name="description" content="Toque nas 6 dezenas sorteadas e veja o resultado dos nossos 13 jogos.">
+<meta property="og:title" content="Conferência Bolão da Virada">
+<meta property="og:description" content="Toque nas 6 dezenas sorteadas e veja o resultado dos nossos 13 jogos.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120c36;--deep:#0b0726;--row:#1e1650;--ink:#f4f1ff;--soft:#c9c1ee;--gold:#ffd24d;--hit:#ff9f1c;--ball:#eceaf6;--navy:#1f1550}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main,.in{max-width:1080px;margin:auto;padding-inline:16px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0;color:var(--gold)}
+p{margin:0}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:radial-gradient(circle at 50% 30%,#35217a,#120c36 75%);position:relative;overflow:hidden;text-align:center;padding:26px 0 22px}
+header svg{position:absolute;top:50%;width:150px;height:150px;transform:translateY(-50%)}
+#f1{left:-46px}#f2{right:-46px}@media(max-width:699px){header svg{width:104px;height:104px;top:38%}}@media(min-width:700px){#f1{left:5%}#f2{right:5%}}
+h1{font-size:clamp(36px,9vw,52px);text-shadow:2px 3px 0 #0007}
+header p{position:relative}h1{position:relative}
+</style>
+<header><svg id="f1" viewBox="-80 -80 160 160" aria-hidden="true"></svg><svg id="f2" viewBox="-80 -80 160 160" aria-hidden="true"></svg>
+<div class="in"><h1>Bolão da Virada</h1><p>13 jogos, 100 cotas, concurso 3100</p></div></header>
+<style>
+main{padding-block:20px 40px;display:grid;gap:26px 32px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}#pick{position:sticky;top:16px}}
+h2{font-size:25px;margin-bottom:4px}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0}
+#grid button{aspect-ratio:1;min-height:32px;width:100%;border:0;border-radius:50%;padding:0;background:var(--ball);color:var(--navy);font-weight:700;font-size:clamp(13px,3.6vw,15px)}
+#grid button[aria-pressed=true]{background:var(--hit);color:#000;box-shadow:0 0 0 3px #fff}
+#grid button:disabled{opacity:.38;cursor:default}
+@media(max-width:480px){#grid{grid-template-columns:repeat(8,minmax(0,1fr))}#grid button{min-height:38px}}
+#act{display:flex;gap:10px;flex-wrap:wrap}
+#act button{min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--gold);background:none;color:var(--gold);font-weight:700}
+#act #copy{background:var(--gold);color:#120c36;flex:1}#act button:disabled{opacity:.45;cursor:default}
+#txt{width:100%;margin-top:12px;font:500 16px/1.4 Montserrat,sans-serif;background:var(--deep);color:var(--ink);border:1px solid var(--soft);border-radius:8px;padding:10px}
+</style>
+<main><section id="pick" aria-label="Dezenas sorteadas"><h2>Toque nas 6 dezenas sorteadas</h2><p id="msg" aria-live="polite">Escolha 6 números.</p>
+<div id="grid"></div><div id="act"><button id="clear" type="button">Limpar</button><button id="copy" type="button" disabled>Copiar resultado para o grupo</button></div>
+<textarea id="txt" rows="9" readonly hidden aria-label="Resultado para copiar"></textarea></section>
+<style>
+#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--gold);color:#120c36;border-radius:12px;padding:12px 6px;text-align:center;margin:10px 0 18px}
+#sum b{display:block;font:400 38px/1.1 Anton,Impact,sans-serif}
+.g{display:grid;grid-template-columns:34px minmax(0,1fr) 88px;gap:8px;align-items:center;background:var(--row);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.g>b{font:400 22px Anton,Impact,sans-serif;color:var(--gold)}
+.n{display:flex;flex-wrap:wrap;gap:4px}.n i{font-style:normal;font-weight:700;font-size:13px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--ball);color:var(--navy)}
+.n i.h{background:var(--hit);color:#000}.r{text-align:right;font-size:14px;line-height:1.25}.r strong{display:block;font-size:16px}
+.w{background:#fff;color:#120c36}.w>b{color:#120c36}
+h3{margin:16px 0 8px;font-size:16px;color:var(--gold)}#note{font-size:14px;color:var(--soft);margin-top:16px}
+</style>
+<section aria-label="Resultado"><h2>Nossos jogos</h2><div id="sum"></div><div id="list"></div>
+<p id="note">Cada jogo tem 10 dezenas, então um jogo premiado rende vários prêmios: 4 acertos dão 15 quadras; 5 dão 5 quinas e 50 quadras; 6 dão 1 sena, 24 quinas e 90 quadras. Os números não podem ser alterados aqui. O que vale é o recibo da Caixa.</p></section></main>
+<script>{
+const G=[[3,4,13,16,18,21,24,33,48,56],[8,10,14,23,28,36,38,43,51,58],[5,17,20,22,30,31,42,46,50,53],[1,7,9,15,25,45,47,49,52,60],[2,6,12,27,29,32,35,37,40,44],[11,19,26,34,39,41,54,55,57,59],[31,32,34,36,38,40,45,50,56,59],[32,37,42,48,49,51,53,57,58,60],[14,22,33,34,37,44,46,52,55,58],[3,12,20,21,30,35,39,41,43,47],[2,4,6,8,15,17,18,26,28,54],[1,5,7,10,11,16,23,24,27,29],[9,13,19,25,41,43,46,50,51,56]];
+const $=i=>document.getElementById(i),p=n=>String(n).padStart(2,'0'),W={4:[15,0,0],5:[50,5,0],6:[90,24,1]},N={4:'Quadra',5:'Quina',6:'Sena'};
+let D=[];
+[['f1','#ffc740'],['f2','#f273d9']].forEach(([i,c])=>$(i).innerHTML=Array.from({length:30},(_,k)=>{const a=k*Math.PI/15,r=60+(k*7%5)*4,x=Math.cos(a),y=Math.sin(a);return `<path d="M${x*13} ${y*13}L${x*r} ${y*r}" stroke="${c}" stroke-width="2" opacity=".75"/><circle cx="${x*r}" cy="${y*r}" r="2.6" fill="${c}"/>`}).join(''));
+$('grid').innerHTML=Array.from({length:60},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="false">${p(i+1)}</button>`).join('');
+function calc(){const h=G.map(g=>g.filter(n=>D.includes(n)).length),t=[0,0,0];if(D.length==6)h.forEach(k=>W[k]?.forEach((v,i)=>t[i]+=v));return{h,t}}
+function text(){const{h,t}=calc(),w=h.map((k,i)=>k>3?`Jogo ${p(i+1)}: ${k} acertos (${N[k].toLowerCase()})`:'').filter(Boolean);
+return `*Bolão da Virada – conferência*\nDezenas sorteadas: ${D.map(p).join(' - ')}\n\n`+(w.length?`🎉 Ganhamos!\n${w.join('\n')}\n\nTotal: ${t[2]} sena, ${t[1]} quinas, ${t[0]} quadras`:`Desta vez não ganhamos. Melhor resultado: ${Math.max(...h)} acertos.`)}
+function draw(){const{h,t}=calc(),full=D.length==6;
+document.querySelectorAll('#grid button').forEach(b=>{const on=D.includes(+b.dataset.n);b.setAttribute('aria-pressed',on);b.disabled=full&&!on});
+$('msg').textContent=full?(t[0]?'Tem prêmio! Veja os jogos destacados.':`Sem prêmio. Melhor resultado: ${Math.max(...h)} acertos.`):D.length?`Marcadas: ${D.map(p).join(' - ')}. Faltam ${6-D.length}.`:'Escolha 6 números.';
+$('sum').innerHTML=['Quadras','Quinas','Senas'].map((l,i)=>`<div><b>${full?t[i]:'–'}</b>${l}</div>`).join('');
+$('list').innerHTML=G.map((g,i)=>(i==0?'<h3>Bolão A, 10 jogos</h3>':i==10?'<h3>Bolão B, 3 jogos</h3>':'')+`<div class="g${full&&h[i]>3?' w':''}"><b>${p(i+1)}</b><div class="n">${g.map(n=>`<i class="${D.includes(n)?'h':''}">${p(n)}</i>`).join('')}</div><div class="r">${full&&N[h[i]]?`<strong>${N[h[i]]}</strong>`:''}${h[i]} ${h[i]==1?'acerto':'acertos'}</div></div>`).join('');
+$('copy').disabled=!full;if(!full)$('txt').hidden=true}
+$('grid').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;D=D.includes(n)?D.filter(x=>x!=n):D.length<6?[...D,n].sort((a,b)=>a-b):D;$('txt').hidden=true;draw()};
+$('clear').onclick=()=>{D=[];draw()};
+$('copy').onclick=async()=>{const s=text();try{await navigator.clipboard.writeText(s);$('copy').textContent='Copiado! Cole no grupo'}catch{$('txt').hidden=false;$('txt').value=s;$('txt').focus();$('txt').select()}setTimeout(()=>$('copy').textContent='Copiar resultado para o grupo',2500)};
+draw();
+}</script></body></html>
