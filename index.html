@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Conferência Bolão da Virada</title>
-<meta name="description" content="Toque nas 6 dezenas sorteadas e veja o resultado dos nossos 13 jogos.">
+<meta name="description" content="Toque nas 6 dezenas sorteadas e veja o resultado dos nossos 17 jogos.">
 <meta property="og:title" content="Conferência Bolão da Virada">
-<meta property="og:description" content="Toque nas 6 dezenas sorteadas e veja o resultado dos nossos 13 jogos.">
+<meta property="og:description" content="Toque nas 6 dezenas sorteadas e veja o resultado dos nossos 17 jogos.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@ h1{font-size:clamp(36px,9vw,52px);text-shadow:2px 3px 0 #0007}
 header p{position:relative}h1{position:relative}
 </style>
 <header><svg id="f1" viewBox="-80 -80 160 160" aria-hidden="true"></svg><svg id="f2" viewBox="-80 -80 160 160" aria-hidden="true"></svg>
-<div class="in"><h1>Bolão da Virada</h1><p>13 jogos, 100 cotas, concurso 3100</p></div></header>
+<div class="in"><h1>Bolão da Virada</h1><p>17 jogos, 100 cotas, concurso 3100</p></div></header>
 <style>
 main{padding-block:20px 40px;display:grid;gap:26px 32px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}#pick{position:sticky;top:16px}}
@@ -53,21 +53,21 @@ h2{font-size:25px;margin-bottom:4px}
 h3{margin:16px 0 8px;font-size:16px;color:var(--gold)}#note{font-size:14px;color:var(--soft);margin-top:16px}
 </style>
 <section aria-label="Resultado"><h2>Nossos jogos</h2><div id="sum"></div><div id="list"></div>
-<p id="note">Cada jogo tem 10 dezenas, então um jogo premiado rende vários prêmios: 4 acertos dão 15 quadras; 5 dão 5 quinas e 50 quadras; 6 dão 1 sena, 24 quinas e 90 quadras. Os números não podem ser alterados aqui. O que vale é o recibo da Caixa.</p></section></main>
+<p id="note">Os jogos 1 a 13 têm 10 dezenas, então um jogo premiado rende vários prêmios: 4 acertos dão 15 quadras; 5 dão 5 quinas e 50 quadras; 6 dão 1 sena, 24 quinas e 90 quadras. Os jogos 14 a 17 são apostas simples de 6 dezenas: 4, 5 ou 6 acertos dão 1 quadra, 1 quina ou a sena. Os números não podem ser alterados aqui. O que vale é o recibo da Caixa.</p></section></main>
 <script>{
-const G=[[3,4,13,16,18,21,24,33,48,56],[8,10,14,23,28,36,38,43,51,58],[5,17,20,22,30,31,42,46,50,53],[1,7,9,15,25,45,47,49,52,60],[2,6,12,27,29,32,35,37,40,44],[11,19,26,34,39,41,54,55,57,59],[31,32,34,36,38,40,45,50,56,59],[32,37,42,48,49,51,53,57,58,60],[14,22,33,34,37,44,46,52,55,58],[3,12,20,21,30,35,39,41,43,47],[2,4,6,8,15,17,18,26,28,54],[1,5,7,10,11,16,23,24,27,29],[9,13,19,25,41,43,46,50,51,56]];
-const $=i=>document.getElementById(i),p=n=>String(n).padStart(2,'0'),W={4:[15,0,0],5:[50,5,0],6:[90,24,1]},N={4:'Quadra',5:'Quina',6:'Sena'};
+const G=[[3,4,13,16,18,21,24,33,48,56],[8,10,14,23,28,36,38,43,51,58],[5,17,20,22,30,31,42,46,50,53],[1,7,9,15,25,45,47,49,52,60],[2,6,12,27,29,32,35,37,40,44],[11,19,26,34,39,41,54,55,57,59],[31,32,34,36,38,40,45,50,56,59],[32,37,42,48,49,51,53,57,58,60],[14,22,33,34,37,44,46,52,55,58],[3,12,20,21,30,35,39,41,43,47],[2,4,6,8,15,17,18,26,28,54],[1,5,7,10,11,16,23,24,27,29],[9,13,19,25,41,43,46,50,51,56],[12,26,41,51,52,59],[5,22,40,41,43,44],[8,13,50,54,55,58],[36,40,42,48,50,52]];
+const $=i=>document.getElementById(i),p=n=>String(n).padStart(2,'0'),C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r},W=(k,n)=>k<4?null:[C(k,4)*C(n-k,2),C(k,5)*C(n-k,1),C(k,6)],N={4:'Quadra',5:'Quina',6:'Sena'};
 let D=[];
 [['f1','#ffc740'],['f2','#f273d9']].forEach(([i,c])=>$(i).innerHTML=Array.from({length:30},(_,k)=>{const a=k*Math.PI/15,r=60+(k*7%5)*4,x=Math.cos(a),y=Math.sin(a);return `<path d="M${x*13} ${y*13}L${x*r} ${y*r}" stroke="${c}" stroke-width="2" opacity=".75"/><circle cx="${x*r}" cy="${y*r}" r="2.6" fill="${c}"/>`}).join(''));
 $('grid').innerHTML=Array.from({length:60},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="false">${p(i+1)}</button>`).join('');
-function calc(){const h=G.map(g=>g.filter(n=>D.includes(n)).length),t=[0,0,0];if(D.length==6)h.forEach(k=>W[k]?.forEach((v,i)=>t[i]+=v));return{h,t}}
+function calc(){const h=G.map(g=>g.filter(n=>D.includes(n)).length),t=[0,0,0];if(D.length==6)h.forEach((k,j)=>W(k,G[j].length)?.forEach((v,i)=>t[i]+=v));return{h,t}}
 function text(){const{h,t}=calc(),w=h.map((k,i)=>k>3?`Jogo ${p(i+1)}: ${k} acertos (${N[k].toLowerCase()})`:'').filter(Boolean);
 return `*Bolão da Virada – conferência*\nDezenas sorteadas: ${D.map(p).join(' - ')}\n\n`+(w.length?`🎉 Ganhamos!\n${w.join('\n')}\n\nTotal: ${t[2]} sena, ${t[1]} quinas, ${t[0]} quadras`:`Desta vez não ganhamos. Melhor resultado: ${Math.max(...h)} acertos.`)}
 function draw(){const{h,t}=calc(),full=D.length==6;
 document.querySelectorAll('#grid button').forEach(b=>{const on=D.includes(+b.dataset.n);b.setAttribute('aria-pressed',on);b.disabled=full&&!on});
 $('msg').textContent=full?(t[0]?'Tem prêmio! Veja os jogos destacados.':`Sem prêmio. Melhor resultado: ${Math.max(...h)} acertos.`):D.length?`Marcadas: ${D.map(p).join(' - ')}. Faltam ${6-D.length}.`:'Escolha 6 números.';
 $('sum').innerHTML=['Quadras','Quinas','Senas'].map((l,i)=>`<div><b>${full?t[i]:'–'}</b>${l}</div>`).join('');
-$('list').innerHTML=G.map((g,i)=>(i==0?'<h3>Bolão A, 10 jogos</h3>':i==10?'<h3>Bolão B, 3 jogos</h3>':'')+`<div class="g${full&&h[i]>3?' w':''}"><b>${p(i+1)}</b><div class="n">${g.map(n=>`<i class="${D.includes(n)?'h':''}">${p(n)}</i>`).join('')}</div><div class="r">${full&&N[h[i]]?`<strong>${N[h[i]]}</strong>`:''}${h[i]} ${h[i]==1?'acerto':'acertos'}</div></div>`).join('');
+$('list').innerHTML=G.map((g,i)=>(i==0?'<h3>Bolões Caixa – 13 jogos de 10 dezenas</h3>':i==13?'<h3>Apostas simples – 4 jogos de 6 dezenas (feitos com a sobra do bolão)</h3>':'')+`<div class="g${full&&h[i]>3?' w':''}"><b>${p(i+1)}</b><div class="n">${g.map(n=>`<i class="${D.includes(n)?'h':''}">${p(n)}</i>`).join('')}</div><div class="r">${full&&N[h[i]]?`<strong>${N[h[i]]}</strong>`:''}${h[i]} ${h[i]==1?'acerto':'acertos'}</div></div>`).join('');
 $('copy').disabled=!full;if(!full)$('txt').hidden=true}
 $('grid').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;D=D.includes(n)?D.filter(x=>x!=n):D.length<6?[...D,n].sort((a,b)=>a-b):D;$('txt').hidden=true;draw()};
 $('clear').onclick=()=>{D=[];draw()};
